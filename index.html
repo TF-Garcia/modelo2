@@ -3,63 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OdontoClinic · Conheça nossos tratamentos, nossa equipe e a estrutura da clínica.">
-  <title>OdontoClinic | Odontologia</title>
+  <meta name="description" content="Conheça a OdontoClinic, saiba quando procurar um dentista e veja como agendar sua avaliação odontológica.">
+  <title>OdontoClinic | Avaliação e tratamentos odontológicos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.18.0/dist/maplibre-gl.css" integrity="sha256-5HEc5PYiUHCoWcekDcTS5OGrdqXHGhK0plIn7SvzYv0=" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.18.0/dist/maplibre-gl.js" integrity="sha256-vHEBYGqJP5AYrEoNJ/feB9APs4UiMZUfzz3ZAHlt39c=" crossorigin="anonymous" defer></script>
+  <script src="clinica.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="inicio" class="theme-editorial">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#inicio">OdontoClinic<span>Clínica odontológica</span></a>
+      <a class="brand" href="#inicio" aria-label="OdontoClinic, início">Odonto<span>Clinic</span></a>
       <nav class="nav" aria-label="Navegação principal">
         <a href="#tratamentos">Tratamentos</a>
-        <a href="#profissionais">Equipe</a>
-        <a href="#resultados">Resultados</a>
         <a href="#clinica">A clínica</a>
-        <a href="#localizacao">Localização</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#faq">Dúvidas</a>
       </nav>
-      <a class="button primary header-cta" href="#contato">Agendar avaliação <span aria-hidden="true">↗</span></a>
+      <a class="button primary header-cta" href="#contato" data-booking>Agendar avaliação <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="conteudo">
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="wrap hero-inner section-pad">
         <div>
-          <p class="eyebrow">Odontologia</p>
-          <h1 id="hero-titulo">Saúde começa com um sorriso bem cuidado.</h1>
-          <p class="hero-text">Da primeira avaliação ao acompanhamento, conheça as áreas de atendimento e a equipe da clínica.</p>
+          <p class="eyebrow">Avaliação odontológica</p>
+          <h1 id="hero-titulo">Seu sorriso merece <em>cuidado de perto.</em></h1>
+          <p class="hero-text">Converse com um dentista sobre o que incomoda você e entenda quais opções fazem sentido para o seu sorriso.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#contato">Agendar avaliação <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#tratamentos">Conheça os tratamentos <span aria-hidden="true">↓</span></a>
+            <a class="button primary" href="#contato" data-booking>Quero agendar uma avaliação <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#tratamentos">Ver tratamentos <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="hero-media">
-          <img src="assets/imagens/espera.jpg" width="900" height="600" alt="Sala de espera com poltronas claras" fetchpriority="high">
-          <figcaption class="media-caption"><strong>OdontoClinic</strong><span>Sala de espera</span></figcaption>
+          <img src="assets/imagens/avaliacao.jpg" width="1050" height="700" alt="Ilustração de uma dentista explicando a avaliação a uma paciente" fetchpriority="high">
         </figure>
       </div>
     </section>
 
-    <section class="philosophy" id="tratamentos" aria-labelledby="tratamentos-titulo">
+    <section class="appointment-steps" aria-labelledby="passos-titulo">
+      <div class="wrap steps-inner">
+        <h2 id="passos-titulo">Como funciona a primeira consulta</h2>
+        <ol>
+          <li><strong>Solicite um horário</strong><span>Fale com a recepção sobre a sua disponibilidade.</span></li>
+          <li><strong>Converse com o dentista</strong><span>Conte o que motivou a consulta e esclareça suas dúvidas.</span></li>
+          <li><strong>Entenda os próximos passos</strong><span>Conheça as opções indicadas após a avaliação.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="treatments" id="tratamentos" aria-labelledby="tratamentos-titulo">
       <div class="wrap section-pad">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Especialidades</p>
-            <h2 id="tratamentos-titulo">Áreas de atendimento</h2>
-          </div>
+          <div><p class="eyebrow">Tratamentos</p><h2 id="tratamentos-titulo">O que você precisa cuidar?</h2></div>
+          <p>Escolha a área sobre a qual deseja conversar. Se estiver em dúvida, comece pela avaliação odontológica.</p>
         </div>
-        <div class="values">
-          <article><h3>Clínica geral</h3><p>Avaliação odontológica e acompanhamento de rotina.</p></article>
-          <article><h3>Dentística restauradora</h3><p>Avaliação de restaurações e planejamento estético do sorriso.</p></article>
-          <article><h3>Ortodontia</h3><p>Avaliação de alinhamento dentário e opções de aparelhos.</p></article>
+        <div class="treatment-grid">
+          <article><h3>Prevenção e limpeza</h3><p>Acompanhamento de rotina e cuidados para manter dentes e gengivas saudáveis.</p><a href="#contato" data-booking="Prevenção e limpeza">Consultar horários <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Restaurações</h3><p>Avaliação de dentes danificados e de restaurações que precisam de reparo.</p><a href="#contato" data-booking="Restaurações">Consultar horários <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Ortodontia</h3><p>Avaliação da mordida e do alinhamento dos dentes para discutir opções de tratamento.</p><a href="#contato" data-booking="Ortodontia">Consultar horários <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Clareamento dental</h3><p>Converse sobre a cor dos dentes, as opções disponíveis e os cuidados de cada técnica.</p><a href="#contato" data-booking="Clareamento dental">Consultar horários <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Próteses e implantes</h3><p>Avaliação das alternativas para substituir dentes ausentes ou revisar uma prótese.</p><a href="#contato" data-booking="Próteses e implantes">Consultar horários <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Tratamento de canal</h3><p>Avaliação de dor ou desconforto para identificar a causa e discutir o tratamento indicado.</p><a href="#contato" data-booking="Tratamento de canal">Consultar horários <span aria-hidden="true">↗</span></a></article>
         </div>
+      </div>
+    </section>
+
+    <section class="alerts" id="sinais" aria-labelledby="sinais-titulo">
+      <div class="wrap section-pad alert-grid">
+        <div>
+          <p class="eyebrow">Sinais de alerta</p>
+          <h2 id="sinais-titulo">Quando procurar um dentista?</h2>
+          <p>Vale marcar uma avaliação quando você notar algum destes sinais.</p>
+          <a class="button secondary" href="#contato" data-booking>Pedir uma avaliação <span aria-hidden="true">↗</span></a>
+        </div>
+        <div>
+          <ul class="alert-list">
+            <li>Dor de dente que persiste ou piora ao mastigar</li>
+            <li>Gengiva que sangra com frequência ao escovar ou usar fio dental</li>
+            <li>Inchaço na gengiva, na mandíbula ou no rosto</li>
+            <li>Ferida na boca que não cicatriza em até 15 dias</li>
+          </ul>
+          <p class="urgent-note"><strong>Procure atendimento de urgência</strong> se o inchaço vier acompanhado de febre. Se houver dificuldade para respirar ou engolir, procure atendimento de emergência imediatamente.</p>
+          <p class="clinical-sources"><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal/saude-bucal/">Ministério da Saúde</a> · <a href="https://www.nhs.uk/conditions/dental-abscess/">Orientações sobre urgência</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+      <div class="wrap section-pad">
+        <div class="section-head">
+          <div><p class="eyebrow">Experiência dos pacientes</p><h2 id="avaliacoes-titulo">Avaliações no Google</h2></div>
+          <a class="button ghost review-link" hidden>Ver perfil no Google <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="reviews-grid" id="google-reviews" hidden></div>
+        <p class="reviews-demo" hidden>Depoimentos fictícios para demonstrar o formato da seção.</p>
+        <p class="reviews-empty">Ainda não há avaliações disponíveis nesta demonstração.</p>
       </div>
     </section>
 
@@ -74,15 +118,15 @@
         <div class="carousel-shell">
           <div class="carousel scroll-carousel team-grid" id="retratos" role="group" aria-label="Nossos profissionais">
             <figure>
-              <img src="assets/imagens/equipe1.jpg" width="540" height="675" loading="lazy" alt="Retrato ilustrativo de profissional com uniforme verde">
+              <img src="assets/imagens/equipe1.jpg" width="540" height="675" loading="lazy" alt="Retrato de dentista fictícia com uniforme azul-marinho">
               <figcaption>Clínica geral</figcaption>
             </figure>
             <figure>
-              <img src="assets/imagens/equipe2.jpg" width="540" height="675" loading="lazy" alt="Retrato ilustrativo de profissional com uniforme cinza">
+              <img src="assets/imagens/equipe2.jpg" width="540" height="675" loading="lazy" alt="Retrato de dentista fictício com uniforme azul acinzentado">
               <figcaption>Dentística restauradora</figcaption>
             </figure>
             <figure>
-              <img src="assets/imagens/equipe3.jpg" width="540" height="675" loading="lazy" alt="Retrato ilustrativo de profissional com uniforme azul">
+              <img src="assets/imagens/equipe3.jpg" width="540" height="675" loading="lazy" alt="Retrato de dentista fictícia com uniforme azul">
               <figcaption>Ortodontia</figcaption>
             </figure>
           </div>
@@ -108,14 +152,14 @@
             <figure class="case-card">
               <div class="case-visual">
                 <div class="case-labels" aria-hidden="true"><span>Antes</span><span>Depois</span></div>
-                <img src="assets/imagens/restauracao.jpg" width="900" height="600" loading="lazy" alt="Modelo odontológico com um dente lascado à esquerda e restaurado à direita">
+                <img src="assets/imagens/restauracao.jpg" width="1050" height="350" loading="lazy" alt="Modelo odontológico com um dente lascado à esquerda e restaurado à direita">
               </div>
               <figcaption>Restauração · Simulação</figcaption>
             </figure>
             <figure class="case-card">
               <div class="case-visual">
                 <div class="case-labels" aria-hidden="true"><span>Antes</span><span>Depois</span></div>
-                <img src="assets/imagens/alinhamento.jpg" width="900" height="600" loading="lazy" alt="Modelo odontológico com dentes sobrepostos à esquerda e alinhados à direita">
+                <img src="assets/imagens/alinhamento.jpg" width="1050" height="350" loading="lazy" alt="Modelo odontológico com dentes sobrepostos à esquerda e alinhados à direita">
               </div>
               <figcaption>Alinhamento · Simulação</figcaption>
             </figure>
@@ -139,15 +183,15 @@
         <div class="carousel-shell">
           <div class="carousel scroll-carousel gallery" id="fotos-clinica" role="group" aria-label="Conheça a clínica">
             <figure>
-              <img src="assets/imagens/recepcao.jpg" width="900" height="600" loading="lazy" alt="Recepção com balcão de madeira e luz natural">
+              <img src="assets/imagens/recepcao.jpg" width="900" height="600" loading="lazy" alt="Recepção com balcão de pedra em tom areia e painel azul">
               <figcaption>Recepção</figcaption>
             </figure>
             <figure>
-              <img src="assets/imagens/consultorio.jpg" width="900" height="600" loading="lazy" alt="Consultório com cadeira odontológica clara">
+              <img src="assets/imagens/consultorio.jpg" width="900" height="600" loading="lazy" alt="Consultório com cadeira odontológica azul e armários em tom areia">
               <figcaption>Consultório</figcaption>
             </figure>
             <figure>
-              <img src="assets/imagens/espera.jpg" width="900" height="600" loading="lazy" alt="Sala de espera com poltronas claras">
+              <img src="assets/imagens/espera.jpg" width="900" height="600" loading="lazy" alt="Sala de espera com poltronas azuis e bege">
               <figcaption>Sala de espera</figcaption>
             </figure>
           </div>
@@ -174,21 +218,39 @@
       </div>
     </section>
 
-    <section class="contact" id="contato" aria-labelledby="contato-titulo" data-whatsapp="" data-email="">
+    <section class="faq" id="faq" aria-labelledby="faq-titulo">
+      <div class="wrap section-pad faq-layout">
+        <div>
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 id="faq-titulo">Antes de agendar</h2>
+          <p>Veja como se preparar para a primeira avaliação.</p>
+        </div>
+        <div class="questions">
+          <details open><summary>Preciso saber qual tratamento quero?</summary><p>Você pode começar pela avaliação. Conte ao dentista o que está incomodando ou o que gostaria de melhorar para conversar sobre as opções.</p></details>
+          <details><summary>O que devo levar à primeira consulta?</summary><p>Leve um documento de identificação e, se tiver, exames odontológicos recentes e a lista dos medicamentos que usa.</p></details>
+          <details><summary>Como descubro o valor do tratamento?</summary><p>O orçamento depende da avaliação e dos procedimentos indicados. Ao agendar, pergunte à recepção sobre o valor da consulta e as formas de pagamento.</p></details>
+          <details><summary>Como saber se a clínica aceita meu convênio?</summary><p>Informe o nome do convênio à recepção e confirme quais atendimentos têm cobertura antes de marcar.</p></details>
+          <details><summary>Como confirmo ou remarco um horário?</summary><p>Fale com a recepção pelo mesmo canal usado para agendar e confirme a data e o horário com a equipe.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contato-titulo">
       <div class="wrap section-pad contact-inner">
         <div>
-          <p class="eyebrow">Contato</p>
-          <h2 id="contato-titulo">Agende sua avaliação</h2>
-          <p>Conte o que você procura e consulte os horários disponíveis.</p>
+          <p class="eyebrow">Agendamento</p>
+          <h2 id="contato-titulo">Vamos marcar sua avaliação?</h2>
+          <p>Consulte os horários com a recepção e escolha o melhor momento para você.</p>
         </div>
         <div class="contact-actions">
           <p class="demo-contact">Agendamento indisponível na demonstração.</p>
-          <a class="button primary" data-contact="whatsapp" hidden>Agendar pelo WhatsApp <span aria-hidden="true">↗</span></a>
-          <a class="button primary" data-contact="email" hidden>Enviar e-mail <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" data-contact="whatsapp" hidden>Agendar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" data-contact="email" hidden>Enviar e-mail <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
+  <div class="mobile-booking"><a class="button primary" href="#contato" data-booking>Agendar avaliação <span aria-hidden="true">↗</span></a></div>
   <footer class="footer">
     <div class="wrap footer-inner">
       <p><strong>OdontoClinic</strong> · Clínica fictícia com imagens geradas</p>

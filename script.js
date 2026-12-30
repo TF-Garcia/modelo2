@@ -114,16 +114,90 @@ if (mapLibrary) {
 }
 
 const contact = document.querySelector("#contato");
-const whatsapp = contact.dataset.whatsapp.replace(/\D/g, "");
-const email = contact.dataset.email.trim();
-if (whatsapp) {
+const whatsapp = clinicConfig.whatsapp.replace(/\D/g, "");
+const email = clinicConfig.email.trim();
+const hasWhatsapp = /^\d{10,15}$/.test(whatsapp);
+const hasEmail = /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email);
+
+function appointmentUrl(treatment = "") {
+  const message = treatment
+    ? `Olá! Gostaria de saber os horários para uma avaliação de ${treatment}.`
+    : "Olá! Gostaria de agendar uma avaliação odontológica.";
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+for (const action of document.querySelectorAll("[data-booking]")) {
+  const treatment = action.dataset.booking;
+  if (treatment) action.setAttribute("aria-label", `Consultar horários de ${treatment}`);
+  if (hasWhatsapp) action.href = appointmentUrl(treatment);
+}
+
+if (hasWhatsapp) {
   const link = contact.querySelector('[data-contact="whatsapp"]');
-  link.href = "https://wa.me/" + whatsapp;
+  link.href = appointmentUrl();
   link.hidden = false;
 }
-if (email) {
+if (hasEmail) {
   const link = contact.querySelector('[data-contact="email"]');
-  link.href = "mailto:" + encodeURI(email);
+  link.href = `mailto:${email}?subject=${encodeURIComponent("Agendamento de avaliação")}`;
   link.hidden = false;
 }
-contact.querySelector(".demo-contact").hidden = Boolean(whatsapp || email);
+contact.querySelector(".demo-contact").hidden = hasWhatsapp || hasEmail;
+
+function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+const reviewsSection = document.querySelector("#avaliacoes");
+const reviews = reviewsSection.querySelector(".reviews-grid");
+const reviewNotice = reviewsSection.querySelector(".reviews-empty");
+const profileUrl = httpsUrl(clinicConfig.googleProfileUrl);
+const showDemoReviews = !profileUrl && !hasWhatsapp && !hasEmail && !clinicConfig.googleReviews.length;
+const displayedReviews = showDemoReviews ? clinicConfig.demoReviews : clinicConfig.googleReviews;
+
+if (profileUrl) {
+  const link = reviewsSection.querySelector(".review-link");
+  link.href = profileUrl;
+  link.hidden = false;
+  reviewNotice.textContent = "Consulte as avaliações no perfil da clínica no Google.";
+}
+
+for (const review of displayedReviews) {
+  if (!review.author?.trim() || !review.text?.trim() ||
+      !Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5) continue;
+
+  const card = document.createElement("article");
+  card.className = "review-card";
+  const author = document.createElement("strong");
+  author.textContent = review.author;
+  const rating = document.createElement("p");
+  rating.className = "review-rating";
+  rating.setAttribute("aria-label", `${review.rating} de 5 estrelas`);
+  rating.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+  const quote = document.createElement("blockquote");
+  quote.textContent = review.text;
+  const origin = document.createElement("p");
+  origin.className = "review-origin";
+  const reviewUrl = showDemoReviews ? "" : httpsUrl(review.url);
+  if (reviewUrl) {
+    const source = document.createElement("a");
+    source.href = reviewUrl;
+    source.textContent = "Ver avaliação no Google";
+    origin.append(source);
+  } else {
+    origin.textContent = showDemoReviews ? "Depoimento fictício" : "Avaliação no Google";
+  }
+  card.append(author, rating, quote, origin);
+  reviews.append(card);
+}
+
+if (reviews.children.length) {
+  reviews.hidden = false;
+  reviewNotice.hidden = true;
+  reviewsSection.querySelector(".reviews-demo").hidden = !showDemoReviews;
+}
